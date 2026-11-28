@@ -1,31 +1,94 @@
 {% extends "base.html" %}
 
-{% block title %}Politicians - Congressional Stock Trade Tracker{% endblock %}
+{% block title %}
+Politicians · Congressional Trade Tracker
+{% endblock %}
 
 {% block content %}
-<section class="panel">
-    <div class="panel-header">
-        <h2>Politicians</h2>
-    </div>
 
-    <form class="filter-form" method="get" action="{{ url_for('politicians') }}">
-        <select name="chamber">
-            <option value="">All Chambers</option>
-            <option value="house" {% if chamber_filter == "house" %}selected{% endif %}>House</option>
-            <option value="senate" {% if chamber_filter == "senate" %}selected{% endif %}>Senate</option>
-        </select>
-        <button type="submit">Filter</button>
-    </form>
+<section class="page-heading">
 
-    <div class="card-grid">
-        {% for politician in politicians %}
-        <div class="info-card">
-            <h3>{{ politician.name }}</h3>
-            <p><strong>Party:</strong> {{ politician.party }}</p>
-            <p><strong>Chamber:</strong> {{ politician.chamber }}</p>
-            <p><strong>State:</strong> {{ politician.state }}</p>
-        </div>
-        {% endfor %}
-    </div>
+    <p class="eyebrow">
+        Congressional Activity
+    </p>
+
+    <h1>
+        Politicians
+    </h1>
+
+    <p>
+        Members of Congress appearing in the
+        most recent financial disclosure data.
+    </p>
+
 </section>
+
+{% if error %}
+
+<div class="error-box">
+
+    <strong>
+        Trade API Error
+    </strong>
+
+    <span>
+        {{ error }}
+    </span>
+
+</div>
+
+{% endif %}
+
+<section class="politician-grid">
+
+    {% for entry in entries %}
+
+    <article class="panel politician-card">
+
+        <p class="eyebrow">
+            {{ entry.politician.chamber }}
+        </p>
+
+        <h2>
+            {{ entry.politician.name }}
+        </h2>
+
+        <strong>
+            {{ entry.count }}
+            recent trade{% if entry.count != 1 %}s{% endif %}
+        </strong>
+
+        <div class="ticker-list">
+
+            {% for ticker in entry.tickers|sort %}
+
+                {% if ticker != "N/A" %}
+
+                <a
+                    href="{{ url_for(
+                        'stock_lookup',
+                        symbol=ticker
+                    ) }}"
+                >
+                    {{ ticker }}
+                </a>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <div class="panel empty">
+        No politician data is currently available.
+    </div>
+
+    {% endfor %}
+
+</section>
+
 {% endblock %}

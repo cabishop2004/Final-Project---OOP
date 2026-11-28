@@ -39,6 +39,41 @@ Alerts · Congressional Trade Tracker
 
 {% endif %}
 
+<section class="panel alert-control">
+
+    <div>
+
+        <p class="eyebrow">
+            Duplicate Protection
+        </p>
+
+        <h2>
+            Process New Disclosures
+        </h2>
+
+        <p class="muted">
+            {{ processed_count }} unique trade records
+            have already been processed.
+        </p>
+
+        <p class="muted">
+            Available notification channels:
+            {{ channels|join(", ")|upper }}
+        </p>
+
+    </div>
+
+    <form
+        method="post"
+        action="/alerts/process"
+    >
+        <button type="submit">
+            Process New Alerts
+        </button>
+    </form>
+
+</section>
+
 <section class="panel">
 
     <div class="panel-heading">

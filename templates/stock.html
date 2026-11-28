@@ -7,6 +7,7 @@ Stock Lookup · Congressional Trade Tracker
 {% block content %}
 
 <section class="page-heading">
+
     <p class="eyebrow">
         Market Data
     </p>
@@ -17,9 +18,26 @@ Stock Lookup · Congressional Trade Tracker
 
     <p>
         Search for a ticker to retrieve its current
-        Financial Modeling Prep market quote.
+        market quote through Twelve Data.
     </p>
+
 </section>
+
+{% if not quote_configured %}
+
+<div class="error-box">
+
+    <strong>
+        Setup Required
+    </strong>
+
+    <span>
+        Twelve Data API key is not configured.
+    </span>
+
+</div>
+
+{% endif %}
 
 <section class="panel">
 
@@ -27,6 +45,7 @@ Stock Lookup · Congressional Trade Tracker
         class="stock-search"
         method="get"
     >
+
         <input
             type="text"
             name="symbol"
@@ -39,6 +58,7 @@ Stock Lookup · Congressional Trade Tracker
         <button type="submit">
             Get Quote
         </button>
+
     </form>
 
 </section>
@@ -46,8 +66,15 @@ Stock Lookup · Congressional Trade Tracker
 {% if error %}
 
 <div class="error-box">
-    <strong>API Error</strong>
-    <span>{{ error }}</span>
+
+    <strong>
+        Market Data Error
+    </strong>
+
+    <span>
+        {{ error }}
+    </span>
+
 </div>
 
 {% endif %}
@@ -59,6 +86,7 @@ Stock Lookup · Congressional Trade Tracker
     <div class="quote-heading">
 
         <div>
+
             <span class="ticker-large">
                 {{ quote.symbol }}
             </span>
@@ -66,6 +94,14 @@ Stock Lookup · Congressional Trade Tracker
             <h2>
                 {{ quote.company_name }}
             </h2>
+
+            <small>
+                {{ quote.exchange }}
+                {% if quote.currency %}
+                    · {{ quote.currency }}
+                {% endif %}
+            </small>
+
         </div>
 
         <div class="quote-price">
@@ -83,13 +119,23 @@ Stock Lookup · Congressional Trade Tracker
                 {% endif %}
                 "
             >
-                {% if quote.change >= 0 %}+{% endif %}
+
+                {% if quote.change >= 0 %}
+                    +
+                {% endif %}
+
                 {{ quote.change|round(2) }}
 
                 (
-                {% if quote.change_percentage >= 0 %}+{% endif %}
+
+                {% if quote.change_percentage >= 0 %}
+                    +
+                {% endif %}
+
                 {{ quote.change_percentage|round(2) }}%
+
                 )
+
             </span>
 
         </div>
@@ -99,35 +145,83 @@ Stock Lookup · Congressional Trade Tracker
     <div class="quote-grid">
 
         <div>
-            <span>Day Range</span>
+
+            <span>
+                Open
+            </span>
+
+            <strong>
+                {{ quote.open_price|money }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+                Previous Close
+            </span>
+
+            <strong>
+                {{ quote.previous_close|money }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+                Day Range
+            </span>
+
             <strong>
                 {{ quote.day_low|money }}
                 –
                 {{ quote.day_high|money }}
             </strong>
+
         </div>
 
         <div>
-            <span>52 Week Range</span>
+
+            <span>
+                52 Week Range
+            </span>
+
             <strong>
                 {{ quote.year_low|money }}
                 –
                 {{ quote.year_high|money }}
             </strong>
+
         </div>
 
         <div>
-            <span>Volume</span>
+
+            <span>
+                Volume
+            </span>
+
             <strong>
                 {{ quote.volume|compact_number }}
             </strong>
+
         </div>
 
         <div>
-            <span>Market Cap</span>
+
+            <span>
+                Market Status
+            </span>
+
             <strong>
-                ${{ quote.market_cap|compact_number }}
+                {% if quote.is_market_open %}
+                    Open
+                {% else %}
+                    Closed
+                {% endif %}
             </strong>
+
         </div>
 
     </div>

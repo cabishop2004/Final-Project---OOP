@@ -648,3 +648,49 @@ footer {
         flex-direction: column;
     }
 }
+
+.politician-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px, 1fr)
+        );
+    gap: 18px;
+}
+
+.politician-card h2 {
+    margin-top: 5px;
+}
+
+.ticker-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.ticker-list a {
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--blue-light);
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.alert-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 650px) {
+    .alert-control {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

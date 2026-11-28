@@ -18,26 +18,30 @@ class CongressAdapter:
     @staticmethod
     def _text(
         payload: Mapping[str, Any],
-        key: str,
+        *keys: str,
     ) -> str:
-        """return one field as normalized text."""
-        value = payload.get(key)
+        """return the first populated payload field as normalized text."""
+        for key in keys:
+            value = payload.get(key)
 
-        if value is None:
-            return ""
+            if value not in (
+                None,
+                "",
+            ):
+                return str(value).strip()
 
-        return str(value).strip()
+        return ""
 
     @classmethod
     def _date(
         cls,
         payload: Mapping[str, Any],
-        key: str,
+        *keys: str,
     ) -> date | None:
-        """convert an ISO date field into a date."""
+        """convert the first populated API date field into a date."""
         value = cls._text(
             payload,
-            key,
+            *keys,
         )
 
         if not value:
@@ -50,7 +54,7 @@ class CongressAdapter:
 
         except ValueError as error:
             raise CongressAdapterError(
-                f"invalid date in field {key}"
+                f"invalid date value: {value}"
             ) from error
 
     @classmethod
@@ -58,20 +62,23 @@ class CongressAdapter:
         cls,
         payload: Mapping[str, Any],
     ) -> Trade:
-        """convert one CongressInvests trade into Trade."""
+        """convert one CongressInvests trade into an internal Trade."""
         politician = cls._text(
             payload,
             "member",
+            "politician",
         )
 
         chamber = cls._text(
             payload,
             "chamber",
+            "source",
         )
 
         ticker = cls._text(
             payload,
             "ticker",
+            "symbol",
         ).upper()
 
         return Trade(
@@ -81,28 +88,42 @@ class CongressAdapter:
             asset_description=cls._text(
                 payload,
                 "asset",
+                "asset_description",
+                "assetDescription",
             ),
             trade_type=TradeType.from_api(
                 cls._text(
                     payload,
                     "trade_type",
+                    "type",
                 )
             ),
             amount_range=cls._text(
                 payload,
                 "amount",
+                "amount_range",
             ),
             transaction_date=cls._date(
                 payload,
+                "transaction_date",
                 "tx_date",
+                "transactionDate",
             ),
             disclosure_date=cls._date(
                 payload,
+                "filing_date",
                 "disclosed",
+                "disclosure_date",
+                "disclosureDate",
             ),
-            owner="",
+            owner=cls._text(
+                payload,
+                "owner",
+            ),
             source_url=cls._text(
                 payload,
+                "api_url",
                 "link",
+                "source_url",
             ),
         )
