@@ -1,0 +1,55 @@
+@startuml package
+' Development view: packages, modules and who may import whom
+skinparam componentStyle rectangle
+
+package "tracker.py (entry point)" {
+  [tracker]
+}
+
+package "congress_tracker (package)" {
+  [app]
+  [ui]
+  [manager]
+  [strategies]
+  [observers]
+  [adapter]
+  [client]
+  [models]
+  [errors]
+}
+
+package "tests (package)" {
+  [test modules]
+  [helpers]
+}
+
+package "tooling" {
+  [Makefile]
+  [Dockerfile]
+  [ci.yml]
+}
+
+[tracker] --> [app]
+[app] --> [ui]
+[app] --> [manager]
+[app] --> [observers]
+[ui] --> [manager]
+[ui] --> [strategies]
+[ui] --> [observers]
+[manager] --> [adapter]
+[manager] --> [client]
+[manager] --> [strategies]
+[manager] --> [observers]
+[strategies] --> [models]
+[observers] --> [models]
+[adapter] --> [models]
+[adapter] --> [errors]
+[client] --> [errors]
+[manager] --> [models]
+[ui] --> [models]
+[test modules] ..> [congress_tracker (package)] : test
+[test modules] --> [helpers]
+[Makefile] ..> [test modules] : runs
+[ci.yml] ..> [Makefile] : calls
+[Dockerfile] ..> [Makefile] : calls
+@enduml

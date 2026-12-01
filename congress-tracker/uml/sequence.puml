@@ -1,0 +1,34 @@
+@startuml sequence
+' Process view: what happens when the user picks a member
+actor User
+participant TrackerUI
+participant TradeManager
+participant TracefourClient
+participant "Tracefour API" as API
+participant TradeAdapter
+participant WatchlistAlert
+participant ActivityLog
+
+User -> TrackerUI: pick a member
+TrackerUI -> TradeManager: selected_member = name
+TrackerUI -> TradeManager: load()
+alt not cached
+  TradeManager -> TracefourClient: fetch_member(slug)
+  TracefourClient -> API: HTTPS GET /v1/congress/slug
+  API --> TracefourClient: JSON
+  TracefourClient --> TradeManager: dict
+  TradeManager -> TradeAdapter: adapt(raw)
+  TradeAdapter --> TradeManager: list of Trade
+end
+TradeManager -> WatchlistAlert: update(member, trades)
+TradeManager -> ActivityLog: update(member, trades)
+TradeManager --> TrackerUI: list of Trade
+TrackerUI -> TradeManager: view(sort, filter)
+TradeManager --> TrackerUI: sorted, filtered trades
+TrackerUI -> User: table, summary and alerts
+
+alt CongressAPIError
+  TracefourClient --> TrackerUI: NetworkError / DataFormatError
+  TrackerUI -> User: red error message
+end
+@enduml

@@ -1,0 +1,27 @@
+@startuml deployment
+' Physical view: where the pieces run
+node "Developer or grader computer" {
+  node "Docker container (python:3.14-slim)" {
+    artifact "tracker.py + congress_tracker" as App
+    artifact "make, pytest, mypy, flake8" as Tools
+  }
+}
+
+node "GitHub" {
+  artifact "Source repository" as Repo
+  node "GitHub Actions runner" {
+    artifact "CI workflow: checks + docker build" as CI
+  }
+}
+
+cloud "Tracefour" {
+  artifact "REST API /v1/congress/{member}" as API
+}
+
+database "Public STOCK Act filings\n(House and Senate disclosures)" as Filings
+
+App --> API : HTTPS (JSON)
+API ..> Filings : compiled from
+Repo --> CI : push triggers
+Tools ..> App : tests
+@enduml

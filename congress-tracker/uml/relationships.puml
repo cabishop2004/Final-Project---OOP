@@ -1,0 +1,41 @@
+@startuml relationships
+' Logical view: how the classes work together, with the design patterns
+skinparam classAttributeIconSize 0
+
+class "app.main()" as Main <<module>>
+class TrackerUI
+class TradeManager <<Singleton, Subject>>
+class TracefourClient
+class TradeAdapter <<Adapter>>
+class Trade
+class TradeSummary
+abstract class SortStrategy <<Strategy>>
+abstract class FilterStrategy <<Strategy>>
+abstract class TradeObserver <<Observer>>
+class WatchlistAlert
+class ActivityLog
+class "Tracefour API" as API <<external>>
+class CongressAPIError
+
+Main ..> TrackerUI: creates
+Main ..> TradeManager: creates
+Main ..> WatchlistAlert: creates and attaches
+Main ..> ActivityLog: creates and attaches
+TrackerUI "1" --> "1" TradeManager: uses >
+TrackerUI "1" --> "1" WatchlistAlert: reads alerts >
+TrackerUI "1" --> "1" ActivityLog: reads log >
+TradeManager "1" o-- "1" TracefourClient: downloads with >
+TradeManager "1" o-- "1" TradeAdapter: translates with >
+TradeManager "1" o-- "*" TradeObserver: notifies >
+TradeManager "1" --> "*" Trade: caches >
+TradeManager ..> SortStrategy: applies
+TradeManager ..> FilterStrategy: applies
+TradeManager ..> TradeSummary: calculates
+TradeAdapter ..> Trade: creates
+TracefourClient ..> API: HTTPS GET
+TradeObserver <|-- WatchlistAlert
+TradeObserver <|-- ActivityLog
+TracefourClient ..> CongressAPIError: raises
+TradeAdapter ..> CongressAPIError: raises
+TrackerUI ..> CongressAPIError: catches
+@enduml

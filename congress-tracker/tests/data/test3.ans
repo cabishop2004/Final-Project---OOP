@@ -1,0 +1,77 @@
+Congress Stock Tracker
+For information only. This is not investment advice.
+     Members of Congress      
+┏━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ Member                 ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ Nancy Pelosi           │
+│ 2 │ Tommy Tuberville       │
+│ 3 │ Josh Gottheimer        │
+│ 4 │ Marjorie Taylor Greene │
+│ 5 │ Dan Crenshaw           │
+│ 6 │ Ro Khanna              │
+└───┴────────────────────────┘
+Pick a number, c for a custom member id, q to quit: Error: No trades were found for that member
+     Members of Congress      
+┏━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ Member                 ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ Nancy Pelosi           │
+│ 2 │ Tommy Tuberville       │
+│ 3 │ Josh Gottheimer        │
+│ 4 │ Marjorie Taylor Greene │
+│ 5 │ Dan Crenshaw           │
+│ 6 │ Ro Khanna              │
+└───┴────────────────────────┘
+Pick a number, c for a custom member id, q to quit: Error: Could not reach the data service: <urlopen error simulated outage>
+     Members of Congress      
+┏━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ Member                 ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ Nancy Pelosi           │
+│ 2 │ Tommy Tuberville       │
+│ 3 │ Josh Gottheimer        │
+│ 4 │ Marjorie Taylor Greene │
+│ 5 │ Dan Crenshaw           │
+│ 6 │ Ro Khanna              │
+└───┴────────────────────────┘
+Pick a number, c for a custom member id, q to quit: Member id (like nancy-pelosi): Error: Invalid member id: 'bad id'
+     Members of Congress      
+┏━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ Member                 ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ Nancy Pelosi           │
+│ 2 │ Tommy Tuberville       │
+│ 3 │ Josh Gottheimer        │
+│ 4 │ Marjorie Taylor Greene │
+│ 5 │ Dan Crenshaw           │
+│ 6 │ Ro Khanna              │
+└───┴────────────────────────┘
+Pick a number, c for a custom member id, q to quit: Member id (like nancy-pelosi):                       Ro Khanna: all trades, newest first                       
+┏━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┓
+┃ Date       ┃ Ticker ┃ Type     ┃ Owner ┃ Amount           ┃ Days to disclose ┃
+┡━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━┩
+│ 2026-02-02 │ MSFT   │ Purchase │ Self  │ $1,001 - $15,000 │ 18               │
+└────────────┴────────┴──────────┴───────┴──────────────────┴──────────────────┘
+╭──────────────────────────────────────────── Summary ─────────────────────────────────────────────╮
+│ Trades: 1 (1 purchases, 0 sales)                                                                 │
+│ Estimated value: $8,000                                                                          │
+│ Most traded ticker: MSFT                                                                         │
+│ Late disclosures: 0                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+s)ort f)ilter w)atch ticker l)og r)efresh b)ack: Please enter one of: s, f, w, l, r, b
+s)ort f)ilter w)atch ticker l)og r)efresh b)ack:      Members of Congress      
+┏━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ Member                 ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ Nancy Pelosi           │
+│ 2 │ Tommy Tuberville       │
+│ 3 │ Josh Gottheimer        │
+│ 4 │ Marjorie Taylor Greene │
+│ 5 │ Dan Crenshaw           │
+│ 6 │ Ro Khanna              │
+└───┴────────────────────────┘
+Pick a number, c for a custom member id, q to quit: Please enter one of: 1, 2, 3, 4, 5, 6, c, q
+Pick a number, c for a custom member id, q to quit: Trade data compiled by Tracefour (https://tracefour.com), CC BY 4.0, from public STOCK Act 
+disclosures
+Goodbye!

@@ -1,0 +1,249 @@
+@startuml classes
+' Logical view: every class with its members under the usual groups
+skinparam classAttributeIconSize 0
+hide empty members
+
+enum Chamber {
+  .. Members ..
+  HOUSE
+  SENATE
+  UNKNOWN
+  .. Class Methods ..
+  +{static} from_text(text): Chamber
+}
+
+enum TradeType {
+  .. Members ..
+  PURCHASE
+  SALE
+  OTHER
+  .. Class Methods ..
+  +{static} from_text(text): TradeType
+}
+
+class Trade {
+  .. Class Variables ..
+  +{static} LATE_AFTER_DAYS: int
+  .. Instance Variables ..
+  -_member_name: str
+  -_member_slug: str
+  -_chamber: Chamber
+  -_party: str
+  -_ticker: str
+  -_asset_description: str
+  -_trade_type: TradeType
+  -_owner: str
+  -_transaction_date: date
+  -_disclosure_date: date
+  -_amount_min: int
+  -_amount_max: int
+  -_amount_label: str
+  -_source_link: str
+  .. Properties (read-only) ..
+  +member_name: str
+  +member_slug: str
+  +chamber: Chamber
+  +party: str
+  +ticker: str
+  +asset_description: str
+  +trade_type: TradeType
+  +owner: str
+  +transaction_date: date
+  +disclosure_date: date
+  +amount_min: int
+  +amount_max: int
+  +amount_label: str
+  +source_link: str
+  +amount_mid: float
+  +days_to_disclose: int
+  +is_late: bool
+  .. Static Methods ..
+  +{static} midpoint(low, high): float
+  .. Overloaded Methods ..
+  +__eq__(other): bool
+  +__hash__(): int
+  +__lt__(other): bool
+  +__str__(): str
+  +__repr__(): str
+}
+
+class TradeSummary <<NamedTuple>> {
+  .. Instance Variables ..
+  +trade_count: int
+  +purchases: int
+  +sales: int
+  +estimated_total: float
+  +top_ticker: str
+  +late_filings: int
+}
+
+class TradeAdapter <<Adapter>> {
+  .. Instance Methods ..
+  +adapt(raw): list[Trade]
+  +adapt_trade(item): Trade
+  .. Static Methods ..
+  +{static} clean_ticker(value): str
+}
+
+class TracefourClient {
+  .. Instance Methods ..
+  +fetch_member(slug): dict
+  .. Static Methods ..
+  +{static} is_valid_slug(slug): bool
+  +{static} build_url(slug): str
+  +{static} describe_status(code): str
+}
+
+class TradeManager <<Singleton>> <<Subject>> {
+  .. Class Variables ..
+  -{static} _instance: TradeManager
+  .. Instance Variables ..
+  -_client: TracefourClient
+  -_adapter: TradeAdapter
+  -_members: dict
+  -_selected_member: str
+  -_cache: dict
+  -_observers: list
+  -_initialized: bool
+  .. Properties ..
+  +members: list[str]
+  +selected_member: str
+  +trades: list[Trade]
+  .. Class Methods ..
+  +{static} reset_instance()
+  .. Overloaded Methods ..
+  +__new__(cls): TradeManager
+  +__init__(client, adapter, members)
+  .. Instance Methods ..
+  +add_member(name, slug)
+  +attach(observer)
+  +detach(observer)
+  +load(refresh): list[Trade]
+  +view(sort_strategy, filter_strategy): list[Trade]
+  -_notify(trades)
+  .. Static Methods ..
+  +{static} summarize(trades): TradeSummary
+}
+
+abstract class SortStrategy <<Strategy>> {
+  .. Class Variables ..
+  +{static} NAME: str
+  .. Properties ..
+  +name: str
+  .. Instance Methods ..
+  +{abstract} sort(trades): list[Trade]
+}
+class ByDateStrategy {
+  .. Instance Methods ..
+  +sort(trades): list[Trade]
+}
+class ByAmountStrategy {
+  .. Instance Methods ..
+  +sort(trades): list[Trade]
+}
+class ByTickerStrategy {
+  .. Instance Methods ..
+  +sort(trades): list[Trade]
+}
+
+abstract class FilterStrategy <<Strategy>> {
+  .. Class Variables ..
+  +{static} NAME: str
+  .. Properties ..
+  +name: str
+  .. Instance Methods ..
+  +{abstract} matches(trade): bool
+  +apply(trades): list[Trade]
+}
+class AllTradesFilter {
+  .. Instance Methods ..
+  +matches(trade): bool
+}
+class TradeTypeFilter {
+  .. Instance Variables ..
+  -_trade_type: TradeType
+  .. Properties ..
+  +name: str
+  .. Instance Methods ..
+  +matches(trade): bool
+}
+class MinAmountFilter {
+  .. Instance Variables ..
+  -_minimum: int
+  .. Properties ..
+  +minimum: int
+  +name: str
+  .. Instance Methods ..
+  +matches(trade): bool
+}
+class LateFilingFilter {
+  .. Instance Methods ..
+  +matches(trade): bool
+}
+
+abstract class TradeObserver <<Observer>> {
+  .. Instance Methods ..
+  +{abstract} update(member_name, trades)
+}
+class WatchlistAlert {
+  .. Instance Variables ..
+  -_tickers: set[str]
+  -_alerts: list[Trade]
+  .. Properties ..
+  +tickers: list[str]
+  +alerts: list[Trade]
+  .. Instance Methods ..
+  +watch(tickers)
+  +update(member_name, trades)
+  .. Overloaded Methods ..
+  +__contains__(ticker): bool
+  +__len__(): int
+}
+class ActivityLog {
+  .. Instance Variables ..
+  -_entries: list[str]
+  .. Properties ..
+  +entries: list[str]
+  .. Instance Methods ..
+  +update(member_name, trades)
+  .. Overloaded Methods ..
+  +__iter__(): Iterator[str]
+  +__len__(): int
+}
+
+class TrackerUI {
+  .. Instance Variables ..
+  -_manager: TradeManager
+  -_watchlist: WatchlistAlert
+  -_activity_log: ActivityLog
+  -_console: Console
+  -_input: TextIO
+  .. Instance Methods ..
+  +ask_member(): str
+  +show_trades(trades, sort_name, filter_name)
+  +show_summary(summary)
+  +show_alerts()
+  +show_error(message)
+  +show_log()
+  +run()
+  -_browse()
+  -_read_text(prompt): str
+  -_read_choice(prompt, choices): str
+}
+
+class CongressAPIError
+class NetworkError
+class DataFormatError
+
+SortStrategy <|-- ByDateStrategy
+SortStrategy <|-- ByAmountStrategy
+SortStrategy <|-- ByTickerStrategy
+FilterStrategy <|-- AllTradesFilter
+FilterStrategy <|-- TradeTypeFilter
+FilterStrategy <|-- MinAmountFilter
+FilterStrategy <|-- LateFilingFilter
+TradeObserver <|-- WatchlistAlert
+TradeObserver <|-- ActivityLog
+CongressAPIError <|-- NetworkError
+CongressAPIError <|-- DataFormatError
+@enduml

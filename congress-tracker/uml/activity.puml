@@ -1,0 +1,44 @@
+@startuml activity
+' Process view: the main loop of the interface
+start
+:show title and disclaimer;
+repeat
+  :show member menu;
+  :read answer;
+  if (answer is q?) then (yes)
+    stop
+  elseif (answer is c?) then (yes)
+    :read member id;
+    if (id valid?) then (no)
+      :show error;
+    else (yes)
+      :add member to menu;
+    endif
+  else (number)
+    :select member;
+    :load trades;
+    if (load failed?) then (yes)
+      :show error;
+    else (no)
+      repeat
+        :show table, summary, alerts;
+        :read action;
+        if (action) then (s)
+          :choose SortStrategy;
+        elseif (f) then
+          :choose FilterStrategy;
+        elseif (w) then
+          :add tickers to watchlist;
+        elseif (l) then
+          :show session log;
+        elseif (r) then
+          :download again;
+        endif
+      repeat while (action is not b?)
+    endif
+  endif
+repeat while (input left?) is (yes)
+->no;
+:show attribution and Goodbye;
+stop
+@enduml
