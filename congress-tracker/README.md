@@ -58,5 +58,5 @@ ranges and filings can be late or incomplete.
 
 ## Notes
 
-Initial code, tests, UML and tooling were drafted with Claude; the team
-reviewed, ran and verified everything.
+UML, test cases, and tooling were drafted with Claude; the team
+reviewed, ran and verified everything Claude gave suggestions and drafts for.
