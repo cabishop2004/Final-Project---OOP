@@ -1,0 +1,43 @@
+Congress Stock Tracker
+For information only. This is not investment advice.
+     Members of Congress      
+┏━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ Member                 ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ Nancy Pelosi           │
+│ 2 │ Tommy Tuberville       │
+│ 3 │ Josh Gottheimer        │
+│ 4 │ Marjorie Taylor Greene │
+│ 5 │ Dan Crenshaw           │
+│ 6 │ Ro Khanna              │
+└───┴────────────────────────┘
+Pick a number, c for a custom member id, q to quit:                         Nancy Pelosi: all trades, newest first                        
+┏━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┓
+┃ Date       ┃ Ticker ┃ Type     ┃ Owner  ┃ Amount                ┃ Days to disclose ┃
+┡━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━┩
+│ 2026-05-29 │ UBER   │ Purchase │ Spouse │ $500,001 - $1,000,000 │ 26               │
+│ 2026-04-10 │ N/A    │ Other    │ Joint  │ $1,001 - $15,000      │ 10               │
+│ 2026-03-02 │ NVDA   │ Sale     │ Spouse │ $100,001 - $250,000   │ 71 LATE          │
+│ 2026-01-15 │ AAPL   │ Purchase │ Spouse │ $15,001 - $50,000     │ 17               │
+└────────────┴────────┴──────────┴────────┴───────────────────────┴──────────────────┘
+╭──────────────────────────────────────────── Summary ─────────────────────────────────────────────╮
+│ Trades: 4 (2 purchases, 1 sales)                                                                 │
+│ Estimated value: $965,502                                                                        │
+│ Most traded ticker: UBER                                                                         │
+│ Late disclosures: 1                                                                              │
+│ This view contains large trades                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+s)ort f)ilter w)atch ticker l)og r)efresh b)ack:      Members of Congress      
+┏━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ Member                 ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ Nancy Pelosi           │
+│ 2 │ Tommy Tuberville       │
+│ 3 │ Josh Gottheimer        │
+│ 4 │ Marjorie Taylor Greene │
+│ 5 │ Dan Crenshaw           │
+│ 6 │ Ro Khanna              │
+└───┴────────────────────────┘
+Pick a number, c for a custom member id, q to quit: Trade data compiled by Tracefour (https://tracefour.com), CC BY 4.0, from public STOCK Act 
+disclosures
+Goodbye!

@@ -1,0 +1,33 @@
+@startuml usecase
+' Scenarios (the "+1" view): what users do with the tracker
+left to right direction
+actor "Citizen / Student" as User
+actor "Tracefour API" as API
+
+rectangle "Congress Stock Tracker" {
+  usecase "Pick a member" as UC1
+  usecase "Add a member by id" as UC2
+  usecase "View disclosed trades" as UC3
+  usecase "Sort trades" as UC4
+  usecase "Filter trades" as UC5
+  usecase "Watch a ticker" as UC6
+  usecase "See watchlist alerts" as UC7
+  usecase "Read summary and late filings" as UC8
+  usecase "Refresh data" as UC9
+  usecase "Show session log" as UC10
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC9
+User --> UC10
+UC3 ..> UC8 : <<include>>
+UC6 ..> UC7 : <<include>>
+UC3 ..> UC1 : <<include>>
+UC3 --> API
+UC9 --> API
+@enduml
