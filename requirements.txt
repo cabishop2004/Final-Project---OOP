@@ -1,8 +1,1 @@
-Flask
-requests
-python-dotenv
-pytest
-pytest-cov
-mypy
-flake8
-autopep8
+rich>=13.9
